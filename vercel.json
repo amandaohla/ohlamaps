@@ -12,14 +12,12 @@
     },
     "docs": {
       "root": "docs",
-      "framework": "other",
       "buildCommand": "python -m pip install -r requirements.txt && mkdocs build --config-file mkdocs.yml --site-dir public/docs",
       "outputDirectory": "public",
       "bindings": []
     },
     "docs-users": {
       "root": "docs-users",
-      "framework": "other",
       "buildCommand": "python -m pip install -r requirements.txt && mkdocs build --config-file mkdocs.yml --site-dir public/docs-users",
       "outputDirectory": "public",
       "bindings": []
