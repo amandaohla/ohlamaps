@@ -1,0 +1,34 @@
+site_name: uMap user documentation
+site_description: uMap lets you create maps with OpenStreetMap layers in a minute and embed them in your site.
+docs_dir: .
+exclude_docs: |
+  requirements.txt
+  mkdocs.yml
+# The public rewrite and output directory both retain /docs-users/.
+use_directory_urls: true
+theme:
+  name: material
+  palette:
+    - scheme: default
+      media: '(prefers-color-scheme: light)'
+      primary: custom
+      toggle:
+        icon: material/lightbulb
+        name: Switch to dark mode
+    - scheme: slate
+      media: '(prefers-color-scheme: dark)'
+      primary: custom
+      toggle:
+        icon: material/lightbulb-outline
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.footer
+markdown_extensions:
+  - toc:
+      permalink: ⚓︎
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+      combine_header_slug: true

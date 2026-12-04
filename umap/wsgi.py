@@ -1,30 +1,33 @@
-"""
-WSGI config for umap project.
-
-This module contains the WSGI application used by Django's development server
-and any production WSGI deployments. It should expose a module-level variable
-named ``application``. Django's ``runserver`` and ``runfcgi`` commands discover
-this application via the ``WSGI_APPLICATION`` setting.
-
-Usually you will have the standard Django WSGI application here, but it also
-might make sense to replace the whole Django WSGI application with a custom one
-that later delegates to the Django one. For example, you could introduce WSGI
-middleware here, or combine a Django application with an application of another
-framework.
-
-"""
+"""WSGI config for the uMap project and Vercel's Python runtime."""
 
 import os
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "umap.settings")
 
-# This application object is used by any WSGI server configured to use this
-# file. This includes Django's development server, if the WSGI_APPLICATION
-# setting points here.
+from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
 from django.core.wsgi import get_wsgi_application
+
+
+if os.environ.get("VERCEL"):
+    # These are external infrastructure, not Vercel service bindings. Fail clearly
+    # rather than silently trying the localhost defaults from development settings.
+    if not os.environ.get("DATABASE_URL"):
+        raise ImproperlyConfigured("Set DATABASE_URL to a managed PostGIS database.")
+    if not settings.SECRET_KEY:
+        raise ImproperlyConfigured("Set SECRET_KEY in the Vercel project environment.")
+    if settings.REALTIME_ENABLED and not os.environ.get("REDIS_URL"):
+        raise ImproperlyConfigured(
+            "Set REDIS_URL to a managed Redis-compatible service when realtime is enabled."
+        )
 
 application = get_wsgi_application()
 
-# Apply WSGI middleware here.
-# from helloworld.wsgi import HelloWorldApplication
-# application = HelloWorldApplication(application)
+if os.environ.get("VERCEL"):
+    from whitenoise import WhiteNoise
+
+    application = WhiteNoise(
+        application,
+        root=settings.STATIC_ROOT,
+        prefix=settings.STATIC_URL,
+    )

@@ -1,0 +1,2 @@
+-e .[deploy]
+whitenoise>=6.8,<7

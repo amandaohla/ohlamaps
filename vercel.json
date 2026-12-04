@@ -4,24 +4,42 @@
     "app": {
       "root": ".",
       "framework": "django",
+      "runtime": "python",
+      "entrypoint": "umap.wsgi:application",
+      "installCommand": "python -m pip install -r requirements.txt && npm install",
+      "buildCommand": "npm run build:prod && python manage.py collectstatic --noinput",
       "bindings": []
     },
     "docs": {
       "root": "docs",
-      "runtime": "python",
+      "buildCommand": "python -m pip install -r requirements.txt && mkdocs build --config-file mkdocs.yml --site-dir public/docs",
+      "outputDirectory": "public",
       "bindings": []
     },
     "docs-users": {
       "root": "docs-users",
-      "runtime": "python",
+      "buildCommand": "python -m pip install -r requirements.txt && mkdocs build --config-file mkdocs.yml --site-dir public/docs-users",
+      "outputDirectory": "public",
       "bindings": []
     }
   },
   "rewrites": [
     {
+      "source": "/docs-users",
+      "destination": {
+        "service": "docs-users"
+      }
+    },
+    {
       "source": "/docs-users/(.*)",
       "destination": {
         "service": "docs-users"
+      }
+    },
+    {
+      "source": "/docs",
+      "destination": {
+        "service": "docs"
       }
     },
     {
