@@ -3,18 +3,27 @@
   "services": {
     "app": {
       "root": ".",
-      "framework": "django"
+      "framework": "django",
+      "bindings": []
     },
     "docs": {
       "root": "docs",
-      "runtime": "python"
+      "runtime": "python",
+      "bindings": []
     },
     "docs-users": {
       "root": "docs-users",
-      "runtime": "python"
+      "runtime": "python",
+      "bindings": []
     }
   },
   "rewrites": [
+    {
+      "source": "/docs-users/(.*)",
+      "destination": {
+        "service": "docs-users"
+      }
+    },
     {
       "source": "/docs/(.*)",
       "destination": {
